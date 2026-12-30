@@ -34,11 +34,12 @@
   /* ---- Each section in the three looks. [from, to, title, text, line, coloured word] ---- */
   const PAPER = ["#e7eff6", "#e7eff6", "#1b2a5a", "#475785", "#b3c7de", "#963541"], BRIGHT = ["#f6f9fc", "#f6f9fc", "#1b2a5a", "#475785", "#b3c7de", "#963541"];
   const INK = ["#0a1230", "#0a1230", "#ffffff", "#adc0dc", "#30437f", "#9dc2e4"], SUN = ["#263b7a", "#263b7a", "#ffffff", "#ffffff", "#9dc2e4", "#d6e5f2"];
+  const OBSIDIAN = ["#050505", "#050505", "#f5f5f5", "#a3a3a8", "", "#f5f5f5"];
   const night = (from, to, dim, acc) => [from, to, "#ffffff", dim, "", acc], dawn = (from, to) => [from, to, "#0a1230", "#16224f", "", "#7a2832"];
   const PARTS = {
     "#manifesto": [PAPER, PAPER, night("#172554", "#20316b", "#c3d5ea", "#9dc2e4")],
     "#partners": [PAPER, PAPER, night("#20316b", "#233876", "#c3d5ea", "#9dc2e4")],
-    "#past-speakers": [PAPER, PAPER, night("#233876", "#2c4890", "#d6e5f2", "#9dc2e4")],
+    "#past-speakers": [OBSIDIAN, OBSIDIAN, OBSIDIAN],
     ".pass-wrap": [PAPER, PAPER, night("#2c4890", "#30509b", "#d6e5f2", "#9dc2e4")],
     "#events": [BRIGHT, INK, night("#30509b", "#3c61ad", "#eef4fa", "#d6e5f2")],
     "#agenda": [BRIGHT, INK, night("#3c61ad", "#486fb9", "#ffffff", "#d6e5f2")],
