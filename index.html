@@ -20,12 +20,12 @@
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script>
-/* Look: "dark" (dark blue all through), "mix" (dark and light sections) or "light". Change "dark" at the end to set the default. */
+/* Look: "dark" (dark blue all through), "mix" (dark and light sections) or "light". Change "mix" at the end to set the default. */
 (() => {
   const asked = new URLSearchParams(location.search).get("theme");
   let t = asked;
-  try { asked ? localStorage.setItem("taksh-look", asked) : (t = localStorage.getItem("taksh-look")); } catch {}
-  document.documentElement.dataset.theme = ["mix", "dark", "light"].includes(t) ? t : "dark";
+  try { asked ? localStorage.setItem("taksh-colours", asked) : (t = localStorage.getItem("taksh-colours")); } catch {}
+  document.documentElement.dataset.theme = ["mix", "dark", "light"].includes(t) ? t : "mix";
 })();
 </script>
 <script src="main.js" defer></script>
@@ -46,9 +46,19 @@
       <a href="#agenda">Agenda</a>
       <a href="#faq">FAQ</a>
       <a href="#partners">Partners</a>
+      <div class="look" role="group" aria-label="Colours">
+        <button type="button" data-look="dark" title="Dark"><i></i><span>Dark</span></button>
+        <button type="button" data-look="mix" title="Mix"><i></i><span>Mix</span></button>
+        <button type="button" data-look="light" title="Light"><i></i><span>Light</span></button>
+      </div>
     </nav>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <div class="header-end">
+      <div class="look" role="group" aria-label="Colours">
+        <button type="button" data-look="dark" title="Dark"><i></i><span>Dark</span></button>
+        <button type="button" data-look="mix" title="Mix"><i></i><span>Mix</span></button>
+        <button type="button" data-look="light" title="Light"><i></i><span>Light</span></button>
+      </div>
       <img class="on-ink" src="assets/logos/shark-sphere-dark.webp" alt="Shark Sphere" width="196" height="280"><img class="on-paper" src="assets/logos/shark-sphere.webp" alt="Shark Sphere" width="171" height="240">
       <a class="btn btn-s" href="#register" data-register>Register</a>
     </div>
@@ -328,9 +338,6 @@
       <li><img src="assets/logos/adypu.webp" alt="Ajeenkya DY Patil University" width="221" height="64" loading="lazy"></li>
       <li><img src="assets/logos/shark-sphere.webp" alt="Shark Sphere" width="51" height="72" loading="lazy"></li>
     </ul>
-    <div class="look" role="group" aria-label="Colours">
-      <button type="button" data-look="dark">Dark</button><button type="button" data-look="mix">Mix</button><button type="button" data-look="light">Light</button>
-    </div>
     <div class="foot">
       <p>Organised by Shark Sphere, Newton School of Technology, Pune.</p>
       <p><a href="mailto:taksh@shark-sphere.com">taksh@shark-sphere.com</a> <a href="https://www.instagram.com/taksh.esummit/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.linkedin.com/company/shark-sphere/" target="_blank" rel="noopener">LinkedIn</a> <a href="https://www.shark-sphere.com/" target="_blank" rel="noopener">Shark Sphere</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Ajeenkya+DY+Patil+University+Pune" target="_blank" rel="noopener">Find the campus</a></p>

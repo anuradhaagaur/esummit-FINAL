@@ -22,7 +22,7 @@ const setMenu = (open) => {
   menu.textContent = open ? "Close" : "Menu";
 };
 menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
-nav.addEventListener("click", () => setMenu(false));
+nav.addEventListener("click", (e) => e.target.closest("a") && setMenu(false));
 addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
 
 /* The bar takes the colours of whatever section is under it */
@@ -45,7 +45,7 @@ const looks = document.querySelectorAll("[data-look]");
 const showLook = () => looks.forEach((b) => b.setAttribute("aria-pressed", b.dataset.look === document.documentElement.dataset.theme));
 looks.forEach((b) => b.addEventListener("click", () => {
   document.documentElement.dataset.theme = b.dataset.look;
-  try { localStorage.setItem("taksh-look", b.dataset.look); } catch {}
+  try { localStorage.setItem("taksh-colours", b.dataset.look); } catch {}
   showLook();
 }));
 showLook();

@@ -67,6 +67,15 @@ html:not([data-theme=light]) .ink .on-paper,[data-theme=dark] .paper .on-paper{d
 #nav{display:flex;gap:var(--s4)}
 #nav a,.foot a{display:inline-block;padding-block:10px;color:var(--fg);font-size:1rem;font-weight:600;text-decoration:underline transparent 2px;text-underline-offset:6px;transition:text-decoration-color .15s}
 .menu{display:none}
+/* Colour changer: each dot shows the look it switches to */
+.look{display:flex}
+.look button{display:flex;align-items:center;justify-content:center;width:34px;height:44px;padding:0;border:0;background:none;color:var(--fg)}
+.look i{width:18px;height:18px;border:1.5px solid var(--fg);border-radius:50%;background:#0a1230}
+.look [data-look=mix] i{background:linear-gradient(90deg,#0a1230 50%,#fff 50%)}
+.look [data-look=light] i{background:#fff}
+.look [aria-pressed=true] i{box-shadow:0 0 0 2.5px var(--bg),0 0 0 4.5px var(--fg)}
+#nav .look{display:none}
+.header-end .look span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* 2 Hero */
 .hero{overflow:hidden;padding-bottom:var(--s5);background:linear-gradient(var(--bg),var(--sky,#1f3069) clamp(560px,46vw,1000px),var(--bg) clamp(700px,60vw,1300px))}
@@ -229,10 +238,7 @@ mark{display:inline-block;padding:0 .14em .08em;line-height:1;margin-inline:-.04
 .footer{padding-block:var(--s6) var(--s4)}
 .hosts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4) var(--s6)}
 [data-theme=dark] .hosts{padding:var(--s3) var(--s4)}
-.look{display:flex;width:fit-content;margin:var(--s6) auto 0;border:1px solid var(--line)}
-.look button{min-width:76px;height:44px;border:0;background:none;color:var(--fg);font-size:1rem;font-weight:600}
-.look button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
-.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s1) var(--s4);margin-top:var(--s4);font-size:1rem}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s1) var(--s4);margin-top:var(--s6);font-size:1rem}
 .foot a:not(:last-child){margin-right:20px}
 
 @media (hover:hover){
@@ -245,23 +251,26 @@ mark{display:inline-block;padding:0 .14em .08em;line-height:1;margin-inline:-.04
   .card:hover .card-top>img,.gallery figure:hover img{filter:none;mix-blend-mode:normal}
 }
 
-@media (max-width:1000px){
-  .belt{--show:3}
-  .cards,.people{grid-template-columns:repeat(2,1fr)}
-  .feature,.faq{grid-template-columns:1fr}
-  .asks{grid-template-columns:repeat(2,1fr)}
-  #nav{gap:20px}
-  .head{grid-template-columns:1fr;align-items:start}
+@media (max-width:1160px){
+  .header-row,#nav{gap:20px}
+  .header-end{gap:12px}
 }
-@media (max-width:700px){
+@media (max-width:1000px){
   .header-row{display:flex;gap:var(--s1)}
-  .brand-taksh{width:120px}
-  .brand-nst{height:30px}
-  .header-end img{display:none!important}
   .menu{display:inline-flex;align-items:center;height:44px;padding-inline:12px;border:0;background:none;color:var(--fg);font-size:1rem;font-weight:600}
   #nav{display:none;position:absolute;inset:72px 0 auto;flex-direction:column;gap:0;padding:0 var(--side) var(--s3);background:var(--bg)}
   #nav.open{display:flex}
   #nav a{font-size:1.75rem;font-weight:700;letter-spacing:-.03em;padding-block:8px}
+  .belt{--show:3}
+  .cards,.people{grid-template-columns:repeat(2,1fr)}
+  .feature,.faq{grid-template-columns:1fr}
+  .asks{grid-template-columns:repeat(2,1fr)}
+  .head{grid-template-columns:1fr;align-items:start}
+}
+@media (max-width:700px){
+  .brand-taksh{width:120px}
+  .brand-nst{height:30px}
+  .header-end img{display:none!important}
   .hero-stack{align-items:flex-start;padding-top:var(--s4)}
   .lead{text-align:left}
   .mark{width:min(60vw,260px)}
@@ -295,8 +304,12 @@ mark{display:inline-block;padding:0 .14em .08em;line-height:1;margin-inline:-.04
   .gallery figure:first-child{grid-column:span 2;height:64vw}
   .people{gap:var(--s4) 12px}
     .hosts{justify-content:flex-start;gap:var(--s4)}
-  .look{margin-left:0}
   .foot p:last-child{display:flex;flex-wrap:wrap;column-gap:var(--s3)}
+}
+@media (max-width:560px){
+  .header-end .look{display:none}
+  #nav .look{display:flex;gap:var(--s3);margin-top:var(--s2)}
+  #nav .look button{width:auto;gap:12px;font-size:1.125rem;font-weight:600}
 }
 @media (max-width:480px){
   .belt{--show:2}
