@@ -134,8 +134,10 @@ mark{display:inline-block;padding:0 .14em .08em;line-height:1;margin-inline:-.04
 .asks h3{font-size:clamp(1.5rem,2.3vw,2rem)}
 .asks p{margin-top:4px}
 
-/* Past speakers: one line each, company in the serif */
-.past{padding-top:0}
+/* Past speakers gallery band: full-bleed obsidian #050505 regardless of theme */
+.past{padding:0;background:#050505}
+#past-speakers{background:#050505;--bg:#050505;--fg:#f5f5f5;--dim:#a3a3a8;--line:rgb(255 255 255/.12)}
+.past+.pass-wrap{padding-top:var(--s6)}
 .roll{margin-top:var(--s5);border-top:1px solid var(--line)}
 .roll a{display:grid;grid-template-columns:1.1fr 1fr 1.2fr;align-items:center;gap:4px 20px;min-height:76px;padding-block:12px;border-bottom:1px solid var(--line);text-decoration:none;transition:background-color .15s}
 .roll h3{font-size:clamp(1.25rem,1.9vw,1.625rem)}
@@ -257,7 +259,7 @@ main:focus{outline:none}
 [data-theme=dark] .hero{--from:#0a1230;--to:#172554}
 [data-theme=dark] #manifesto{--from:#172554;--to:#20316b}
 [data-theme=dark] #partners{--from:#20316b;--to:#233876}
-[data-theme=dark] #past-speakers{--from:#233876;--to:#2c4890}
+[data-theme=dark] #past-speakers{--from:#050505;--to:#050505;--bg:#050505;--fg:#f5f5f5;--dim:#a3a3a8;background:#050505}
 [data-theme=dark] .pass-wrap{--from:#2c4890;--to:#30509b}
 [data-theme=dark] #events{--from:#30509b;--to:#3c61ad}
 [data-theme=dark] #agenda{--from:#3c61ad;--to:#486fb9}
