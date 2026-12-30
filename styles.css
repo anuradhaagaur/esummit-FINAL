@@ -10,14 +10,15 @@
   --side:clamp(20px,4.4vw,64px);
   --serif:Instrument,Georgia,serif;
 }
-[data-theme=dark]{--paper:#111b42;--paper-fg:#fff;--paper-dim:#adc0dc;--paper-line:#30437f;--paper-panel:#1b2a5a;--paper-acc:var(--ice)}
-[data-theme=light]{--ink:#f6f9fc;--ink-fg:#1b2a5a;--ink-dim:#475785;--ink-line:#b3c7de;--ink-panel:#d6e5f2;--ink-acc:var(--berry)}
-.ink{--bg:var(--ink);--fg:var(--ink-fg);--dim:var(--ink-dim);--line:var(--ink-line);--panel:var(--ink-panel);--acc:var(--ink-acc)}
+[data-theme=light],[data-theme=mix] .day{--ink:#f6f9fc;--ink-fg:#1b2a5a;--ink-dim:#475785;--ink-line:#b3c7de;--ink-panel:#d6e5f2;--ink-acc:var(--berry)}
+/* .day is the first screen: light in Mix and Light, dark in Dark */
+.ink,.day{--bg:var(--ink);--fg:var(--ink-fg);--dim:var(--ink-dim);--line:var(--ink-line);--panel:var(--ink-panel);--acc:var(--ink-acc)}
 .paper{--bg:var(--paper);--fg:var(--paper-fg);--dim:var(--paper-dim);--line:var(--paper-line);--panel:var(--paper-panel);--acc:var(--paper-acc)}
 .sun{--bg:var(--twilight);--fg:#fff;--dim:#fff;--line:var(--ice);--acc:var(--mist)}
-.ink,.paper,.sun{background:var(--bg);color:var(--dim)}
+.ink,.day,.paper,.sun{background:var(--bg);color:var(--dim)}
 
 *{box-sizing:border-box}
+[data-theme=mix]{background:#f6f9fc}
 html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%;background:var(--ink)}
 body{margin:0;font:400 1.125rem/1.6 Jakarta,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,figure,blockquote{margin:0;padding:0}
@@ -60,10 +61,10 @@ html:not(.at-top) .brand-nst,.at-top .brand-taksh{opacity:0}
 .brand-taksh,.mark{filter:brightness(0)}
 .brand-nst{filter:invert(1)}
 .on-ink{display:none}
-html:not([data-theme=light]) .ink :is(.brand-taksh,.mark),[data-theme=dark] .paper .brand-taksh{filter:brightness(0) invert(1)}
-html:not([data-theme=light]) .ink .brand-nst,[data-theme=dark] .paper .brand-nst{filter:none}
-html:not([data-theme=light]) .ink .on-ink,[data-theme=dark] .paper .on-ink{display:block}
-html:not([data-theme=light]) .ink .on-paper,[data-theme=dark] .paper .on-paper{display:none}
+html:not([data-theme=light]) .ink .brand-taksh,[data-theme=dark] .day :is(.brand-taksh,.mark){filter:brightness(0) invert(1)}
+html:not([data-theme=light]) .ink .brand-nst,[data-theme=dark] .day .brand-nst{filter:none}
+html:not([data-theme=light]) .ink .on-ink,[data-theme=dark] .day .on-ink{display:block}
+html:not([data-theme=light]) .ink .on-paper,[data-theme=dark] .day .on-paper{display:none}
 #nav{display:flex;gap:var(--s4)}
 #nav a,.foot a{display:inline-block;padding-block:10px;color:var(--fg);font-size:1rem;font-weight:600;text-decoration:underline transparent 2px;text-underline-offset:6px;transition:text-decoration-color .15s}
 .menu{display:none}
@@ -79,7 +80,7 @@ html:not([data-theme=light]) .ink .on-paper,[data-theme=dark] .paper .on-paper{d
 
 /* 2 Hero */
 .hero{overflow:hidden;padding-bottom:var(--s5);background:linear-gradient(var(--bg),var(--sky,#1f3069) clamp(560px,46vw,1000px),var(--bg) clamp(700px,60vw,1300px))}
-[data-theme=light] .hero{--sky:#9dc2e4}
+:is([data-theme=light],[data-theme=mix]) .hero{--sky:#9dc2e4}
 .hero-stack{display:flex;flex-direction:column;align-items:center;padding-top:clamp(20px,4.6vh,56px)}
 .mark{width:clamp(220px,21vw,320px)}
 .lead{margin-top:18px;color:var(--dim);text-align:center}
@@ -100,8 +101,8 @@ html:not([data-theme=light]) .ink .on-paper,[data-theme=dark] .paper .on-paper{d
 /* Takshashila, behind it all: the spire rises between the date and the timer */
 .scene{position:relative;z-index:-1;width:max(100vw,1080px);aspect-ratio:12/5;margin-top:calc(-1*clamp(110px,13.6vw,200px));background:url(assets/img/takshashila-night.svg) 50% 100%/100% 100% no-repeat;pointer-events:none}
 .scene::after{content:"";position:absolute;inset:auto 0 -1px;height:22%;background:linear-gradient(transparent,var(--bg))}
-[data-theme=light] .hero .scene::after{content:none}
-[data-theme=light] .scene{background-image:url(assets/img/takshashila-dawn.svg)}
+:is([data-theme=light],[data-theme=mix]) .hero .scene::after{content:none}
+:is([data-theme=light],[data-theme=mix]) .scene{background-image:url(assets/img/takshashila-dawn.svg)}
 .film{position:relative;width:min(100%,1120px);margin-top:clamp(8px,2vw,32px);aspect-ratio:16/9;background:#000;cursor:pointer}
 .film video{display:block;width:100%;height:100%;object-fit:cover}
 .film-row{position:absolute;left:0;bottom:0;display:flex;cursor:default}
@@ -148,7 +149,7 @@ mark{display:inline-block;padding:0 .14em .08em;line-height:1;margin-inline:-.04
 .logos li{flex:0 0 calc(100%/var(--show));display:grid;place-items:center;height:150px;padding:var(--s2)}
 .logos img{width:auto;max-height:96px}
 .logos .wide{max-height:58px}
-[data-theme=dark] :is(.belt,.hosts){background:#fff}
+[data-theme=dark] .belt{background:#fff}
 
 /* Register ticket: a torn edge between its two halves */
 .pass{--notch:20px;display:grid;grid-template-columns:1fr minmax(260px,31%)}
@@ -237,9 +238,46 @@ mark{display:inline-block;padding:0 .14em .08em;line-height:1;margin-inline:-.04
 .cta p{margin-block:clamp(40px,5vw,72px) var(--s4);font-size:1.25rem;font-weight:500}
 .footer{padding-block:var(--s6) var(--s4)}
 .hosts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4) var(--s6)}
-[data-theme=dark] .hosts{padding:var(--s3) var(--s4)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s1) var(--s4);margin-top:var(--s6);font-size:1rem}
 .foot a:not(:last-child){margin-right:20px}
+
+/* ---------- Dark: one even run from dark blue at the top to lighter blue,
+   which it only reaches at the very end of the footer. Each section starts on the colour the one above it
+   ended on. White text turns to navy below the campus photos. ---------- */
+[data-theme=dark]{--night:#0a1230;scroll-padding-top:72px}
+[data-theme=dark] :is(main>section,.footer){--hold:0%;--bg:color-mix(in oklab,var(--from),var(--to));background:linear-gradient(in oklab,var(--from) var(--hold),var(--to))}
+/* Overlap by a pixel, so no hairline shows where two sections meet */
+[data-theme=dark] :is(main>section+section,.footer){margin-top:-1px}
+[data-theme=dark] :is(.hero,#manifesto,#partners,#past-speakers,.pass-wrap,#events,#agenda,.campus){--fg:#fff;--dim:#c3d5ea;--line:rgb(255 255 255/.26);--panel:rgb(255 255 255/.07);--acc:var(--ice)}
+[data-theme=dark] :is(#past-speakers,.pass-wrap){--dim:#d6e5f2}
+[data-theme=dark] #events{--dim:#eef4fa;--acc:#d6e5f2}
+[data-theme=dark] :is(#agenda,.campus){--dim:#fff;--acc:#d6e5f2}
+[data-theme=dark] :is(#speakers,.cta,#faq,.footer){--fg:var(--night);--dim:#16224f;--line:rgb(10 18 48/.3);--panel:rgb(10 18 48/.07);--acc:var(--berry-deep)}
+[data-theme=dark] .hero{--from:#0a1230;--to:#172554}
+[data-theme=dark] #manifesto{--from:#172554;--to:#20316b}
+[data-theme=dark] #partners{--from:#20316b;--to:#233876}
+[data-theme=dark] #past-speakers{--from:#233876;--to:#2c4890}
+[data-theme=dark] .pass-wrap{--from:#2c4890;--to:#30509b}
+[data-theme=dark] #events{--from:#30509b;--to:#3c61ad}
+[data-theme=dark] #agenda{--from:#3c61ad;--to:#486fb9}
+[data-theme=dark] .campus{--from:#486fb9;--to:#668dca;--hold:25%}
+[data-theme=dark] #speakers{--from:#668dca;--to:#779ed2}
+[data-theme=dark] .cta{--from:#779ed2;--to:#8cb2dc}
+[data-theme=dark] #faq{--from:#8cb2dc;--to:#98bde2}
+[data-theme=dark] .footer{--from:#98bde2;--to:#9dc2e4}
+[data-theme=dark] :is(.hero,.pass-wrap,.campus,#speakers){--d:0px}
+[data-theme=dark] :is(.hero,.pass-wrap,.campus,#speakers)::after{content:none}
+[data-theme=dark] .header{transition:none}
+[data-theme=dark] .header.paper{--fg:var(--night)}
+[data-theme=dark] .hero .scene{-webkit-mask:linear-gradient(#000 76%,transparent);mask:linear-gradient(#000 76%,transparent)}
+[data-theme=dark] .hero .scene::after{content:none}
+[data-theme=dark] .card-top{display:grid;grid-template-rows:minmax(0,1fr) auto;background:none}
+[data-theme=dark] .card-top::before{content:"";grid-area:1/1;background:#50678f}
+[data-theme=dark] .card-top>img{grid-area:1/1}
+[data-theme=dark] .card-title{grid-area:2/1;position:static;background:none}
+[data-theme=dark] .people>:nth-child(3) .portrait{background:#f6f9fc}
+[data-theme=dark] .cta h2 em{color:var(--berry-deep)}
+[data-theme=dark] .cta .btn-light{background:var(--berry);color:#fff}
 
 @media (hover:hover){
   .btn:hover{background:var(--berry-deep)}

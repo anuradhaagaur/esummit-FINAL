@@ -27,12 +27,38 @@ addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
 
 /* The bar takes the colours of whatever section is under it */
 const bar = $(".header");
+const dark = () => document.documentElement.dataset.theme === "dark";
+
+/* Dark theme: the page runs from dark to lighter blue, and the bar takes the exact page colour at the spot it sits on */
+const parts = [...document.querySelectorAll("main > section, .footer")];
+const morning = parts.indexOf($("#speakers")), dusk = parts.indexOf($(".campus"));
+const colourAt = (y) => {
+  const i = Math.max(0, parts.findLastIndex((p) => p.getBoundingClientRect().top <= y));
+  const box = parts[i].getBoundingClientRect(), css = getComputedStyle(parts[i]);
+  const hold = parseFloat(css.getPropertyValue("--hold")) / 100 || 0;
+  const t = Math.min(1, Math.max(0, ((y - box.top) / box.height - hold) / (1 - hold)));
+  return { i, t, colour: `color-mix(in oklab, ${css.getPropertyValue("--to")} ${(t * 100).toFixed(2)}%, ${css.getPropertyValue("--from")})` };
+};
+const paintBar = () => {
+  if (!dark()) return;
+  const { i, t, colour } = colourAt(36);
+  bar.classList.remove("ink", "paper", "sun", "day");
+  bar.classList.add(i >= morning || (i === dusk && t > 0.38) ? "paper" : "ink");
+  bar.style.setProperty("--bg", colour);
+};
+const paint = () => {
+  dark() ? paintBar() : bar.style.removeProperty("--bg");
+};
+let due = 0;
+addEventListener("scroll", () => { due ||= requestAnimationFrame(() => { due = 0; paintBar(); }); }, { passive: true });
+new ResizeObserver(paint).observe(document.body);
 const watchBar = () => {
   watchBar.io?.disconnect();
   watchBar.io = new IntersectionObserver((list) => {
+    if (dark()) return;
     for (const e of list) if (e.isIntersecting) {
-      bar.classList.remove("ink", "paper", "sun");
-      bar.classList.add(["ink", "paper", "sun"].find((c) => e.target.classList.contains(c)));
+      bar.classList.remove("ink", "paper", "sun", "day");
+      bar.classList.add(["ink", "paper", "sun", "day"].find((c) => e.target.classList.contains(c)));
     }
   }, { rootMargin: `-36px 0px ${38 - innerHeight}px 0px` });
   document.querySelectorAll("main > section, .footer").forEach((s) => watchBar.io.observe(s));
@@ -47,6 +73,8 @@ looks.forEach((b) => b.addEventListener("click", () => {
   document.documentElement.dataset.theme = b.dataset.look;
   try { localStorage.setItem("taksh-colours", b.dataset.look); } catch {}
   showLook();
+  watchBar();
+  paint();
 }));
 showLook();
 

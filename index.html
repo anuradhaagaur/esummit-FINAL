@@ -20,7 +20,7 @@
 <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script>
-/* Look: "dark" (dark blue all through), "mix" (dark and light sections) or "light". Change "mix" at the end to set the default. */
+/* Look: "dark" (dark blue at the top, lighter blue by the footer), "mix" (light first screen, then light and dark sections) or "light". Change "mix" at the end to set the default. */
 (() => {
   const asked = new URLSearchParams(location.search).get("theme");
   let t = asked;
@@ -34,7 +34,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="header ink">
+<header class="header day">
   <div class="wrap header-row">
     <a class="brand" href="#top">
       <img class="brand-taksh" src="assets/logos/taksh.svg" alt="TAKSH, back to top" width="160" height="28">
@@ -67,7 +67,7 @@
 
 <main id="main">
 
-  <section class="hero ink" id="top">
+  <section class="hero day" id="top">
     <div class="wrap hero-stack">
       <img class="mark" src="assets/logos/taksh.svg" alt="TAKSH ’27" width="640" height="112">
       <p class="lead">Newton School of Technology’s flagship E-Summit, <span class="nb">by Shark Sphere</span></p>
@@ -86,7 +86,7 @@
           </div>
         </div>
       </div>
-      <div class="scene" role="img" aria-label="A drawing of ancient Takshashila at night: a great domed stupa with a long stairway, pillared study halls, and a class sitting under a tree"></div>
+      <div class="scene" role="img" aria-label="A drawing of ancient Takshashila: a great domed stupa with a long stairway, pillared study halls, and a class sitting under a tree"></div>
       <div class="film">
         <video poster="assets/video/film.webp" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"></video>
         <div class="film-row" hidden>
